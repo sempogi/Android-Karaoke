@@ -21,31 +21,43 @@
 
 ## Download KaraokeHD
 
-Prebuilt Player and Remote APKs, source packages, and device-testing releases are distributed through the project's Google Drive folder. **Insert the actual public folder URL below before publishing:**
+Prebuilt Player and Remote APKs, source packages, and device-testing releases are distributed through the project's Google Drive folder.
 
-**[Download KaraokeHD Player, Remote, and test releases](GOOGLE_DRIVE_FOLDER_URL)**
+**[Download KaraokeHD Player, Remote, and test releases](https://drive.google.com/drive/folders/1uzKgq8kEgkySe327vFV9i20q6Q9_ZzFi?usp=sharing)**
 
-> The folder may contain experimental builds. Preserve your current validated APK, source archive, and user data before trying a newer gate. The placeholder above is not a working download URL.
+> The folder may contain experimental builds. Preserve your current validated APK, source archive, and user data before trying a newer gate.
 
 ## Screenshots
 
-Screenshots will be displayed here once the image files are committed to the repository. The previous README embedded relative image paths without verified files, causing broken images on GitHub.
+These are existing screenshot files from the original [Android-Karaoke GitHub repository](https://github.com/sempogi/Android-Karaoke). They are linked using their actual repository filenames rather than the uncommitted `docs/images/` placeholders.
 
-**Planned screenshot assets** (place actual images under `docs/images/`):
+### KaraokeHD Player
 
-- `karaokehd-hero.png` — Project overview
-- `karaokehd-features.png` — Feature overview
-- `karaokehd-player.png` — Player interface
-- `karaokehd-remote.png` — Remote companion app
-- `karaokehd-mp3-lrc.png` — MP3-LRC karaoke
-- `karaokehd-ai-tools.png` — Offline AI tools
-- `karaokehd-multisf2.png` — Multi-SF2 instrument catalog
-- `karaokehd-recorder.png` — Performance recorder
-- `karaokehd-background-manager.png` — Video manager
-- `karaokehd-kar-editor.png` — MIDI/KAR lyrics editor
-- `karaokehd-musicxml.png` — MusicXML score display
+![KaraokeHD Player screenshot 1](Screenshot_2026-11-14-02-22-22-837_com.functional.mauikaraoke.jpg)
 
-> Add actual screenshots first, then restore the corresponding Markdown image links. No placeholder images are embedded.
+![KaraokeHD Player screenshot 2](Screenshot_2026-11-18-01-23-05-062_com.functional.mauikaraoke.jpg)
+
+![KaraokeHD Player screenshot 3](Screenshot_2026-11-18-01-23-16-113_com.functional.mauikaraoke.jpg)
+
+![KaraokeHD Player screenshot 4](Screenshot_2026-11-18-01-24-16-493_com.functional.mauikaraoke.jpg)
+
+![KaraokeHD Player screenshot 5](Screenshot_2026-11-18-01-39-11-142_com.functional.mauikaraoke.jpg)
+
+![KaraokeHD Player screenshot 6](Screenshot_2026-11-18-01-42-43-965_com.functional.mauikaraoke.jpg)
+
+![KaraokeHD Player screenshot 7](Screenshot_2026-11-18-01-45-38-549_com.functional.mauikaraoke.jpg)
+
+![KaraokeHD Player screenshot 8](Screenshot_2026-11-18-01-47-33-003_com.functional.mauikaraoke.jpg)
+
+### KaraokeHD Remote
+
+![KaraokeHD Remote screenshot 1](Screenshot_2026-11-18-01-48-52-846_com.functional.karaokehd.controller.jpg)
+
+![KaraokeHD Remote screenshot 2](Screenshot_2026-11-18-01-49-05-468_com.functional.karaokehd.controller.jpg)
+
+![KaraokeHD Remote screenshot 3](Screenshot_2026-11-18-01-52-27-212_com.functional.karaokehd.controller.jpg)
+
+> Screenshot links are relative to the GitHub repository root. Keep the existing JPG filenames and their capitalization unchanged.
 
 ---
 
