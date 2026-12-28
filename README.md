@@ -6,6 +6,8 @@
 >
 > **Laboratory project:** Functionality, reliable playback, architectural validation, and successful device testing take priority over cosmetic enhancements. Experimental gates are not automatically stable releases.
 
+**[Development changelog](CHANGELOG.md)** · Gate history, validation status, and release notes.
+
 ## Highlights
 
 - **Three MIDI engines:** MeltySynth, FluidSynth, and TiMidity++.
