@@ -29,15 +29,23 @@ Prebuilt Player and Remote APKs, source packages, and device-testing releases ar
 
 ## Screenshots
 
-Screenshots can be stored under `docs/images/`:
+Screenshots will be displayed here once the image files are committed to the repository. The previous README embedded relative image paths without verified files, causing broken images on GitHub.
 
-| Overview | Player | Remote |
-|---|---|---|
-| ![KaraokeHD overview](docs/images/karaokehd-hero.png) | ![KaraokeHD Player](docs/images/karaokehd-player.png) | ![KaraokeHD Remote](docs/images/karaokehd-remote.png) |
+**Planned screenshot assets** (place actual images under `docs/images/`):
 
-Additional planned images: `karaokehd-features.png`, `karaokehd-mp3-lrc.png`, `karaokehd-ai-tools.png`, `karaokehd-multisf2.png`, `karaokehd-recorder.png`, `karaokehd-background-manager.png`, `karaokehd-kar-editor.png`, and `karaokehd-musicxml.png`.
+- `karaokehd-hero.png` — Project overview
+- `karaokehd-features.png` — Feature overview
+- `karaokehd-player.png` — Player interface
+- `karaokehd-remote.png` — Remote companion app
+- `karaokehd-mp3-lrc.png` — MP3-LRC karaoke
+- `karaokehd-ai-tools.png` — Offline AI tools
+- `karaokehd-multisf2.png` — Multi-SF2 instrument catalog
+- `karaokehd-recorder.png` — Performance recorder
+- `karaokehd-background-manager.png` — Video manager
+- `karaokehd-kar-editor.png` — MIDI/KAR lyrics editor
+- `karaokehd-musicxml.png` — MusicXML score display
 
-> Image references are relative to the GitHub repository. Add the corresponding files to `docs/images/` to display them.
+> Add actual screenshots first, then restore the corresponding Markdown image links. No placeholder images are embedded.
 
 ---
 
