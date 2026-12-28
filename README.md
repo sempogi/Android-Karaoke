@@ -1,976 +1,383 @@
 # KaraokeHD
 
-![KaraokeHD Player](Screenshot_2026-11-14-02-22-22-837_com.functional.mauikaraoke.jpg)
+**KaraokeHD is an experimental, offline-first Android karaoke platform built with .NET MAUI.** It pairs a dedicated **KaraokeHD Player** with a separate **KaraokeHD Remote** companion app, and supports traditional MIDI/KAR karaoke, MP3-LRC playback, local AI-assisted karaoke creation, advanced audio controls, and performance tools.
 
-**KaraokeHD is an experimental offline AI-powered Android karaoke platform built with .NET MAUI.**
+> **Major update: THREE MIDI SYNTHESIZER ENGINES.** KaraokeHD now provides **MeltySynth, FluidSynth, and TiMidity++**, giving users three different sound-generation approaches: SF2-based controlled playback, SF2-based alternative synthesis, and classic GUS `.PAT` patch-based playback.
+>
+> **Laboratory project:** Functionality, reliable playback, architectural validation, and successful device testing take priority over cosmetic enhancements. Experimental gates are not automatically stable releases.
 
-It combines a dedicated **KaraokeHD Player** with a separate and powerful **KaraokeHD Remote companion app**.
+## Highlights
 
-KaraokeHD supports traditional **MIDI/KAR karaoke** and modern **MP3-LRC karaoke**. Its built-in offline AI tools can separate an MP3 into vocal and instrumental tracks, then generate synchronized **Enhanced LRC lyrics** with progressive word-level highlighting.
-
-The platform also provides Multi-SF2 playback, dual synthesizer engines, real-time 16-channel instrument manipulation, automatic device-based microphone calibration, near-zero-latency microphone monitoring on supported hardware, singing scores, performance recording, song-specific video backgrounds, MusicXML score display, remote media management, and protected MIDI/KAR lyric repair.
-
-The project grew from years of experimentation with karaoke systems across VB6, PSP/TiMidity, Java phones, Symbian, Python terminal playback, portable HTML players, PHP-based karaoke servers, and modern Android development.
-
-> KaraokeHD is developed as a laboratory project.  
-> Functionality, playback reliability, and architectural validation come before cosmetic enhancement.
+- **Three MIDI engines:** MeltySynth, FluidSynth, and TiMidity++.
+- **MIDI/KAR and MP3-LRC:** Progressive karaoke highlighting, including Enhanced LRC word timing.
+- **Offline AI tools:** Vocal/instrumental separation and AI-assisted Enhanced LRC generation.
+- **Advanced MIDI audio:** Multi-SF2 catalogs, 16-channel monitoring, mixer control, per-song instrument assignments, and configurable drum kits.
+- **Microphone and performance:** Device-aware calibration, low-latency monitoring where supported, singing scores, and music-only or music-plus-vocal recording.
+- **Visual stage:** Song-assigned video backgrounds, general rotating videos, photographs, cameras, and idle song presentation.
+- **Player + Remote:** Song discovery, playback and queue control, MIDI/KAR repair, MusicXML scores, wireless microphone input, and media management.
+- **Saved playlists:** Favorites and Recently Played with direct playback and queue actions. The latest Player-local manager is an experimental gate awaiting device validation.
 
 ## Download KaraokeHD
 
-### [Download KaraokeHD Player, Remote, test releases, and project files from Google Drive](https://drive.google.com/drive/folders/1uzKgq8kEgkySe327vFV9i20q6Q9_ZzFi?usp=sharing)
+Prebuilt Player and Remote APKs, source packages, and device-testing releases are distributed through the project's Google Drive folder. **Insert the actual public folder URL below before publishing:**
 
-> The download folder may contain experimental and device-testing builds. Preserve your current validated APK and source package before testing a newer gate.
+**[Download KaraokeHD Player, Remote, and test releases](GOOGLE_DRIVE_FOLDER_URL)**
 
----
-
-## Why Is the APK More Than 300 MB?
-
-KaraokeHD is not an ordinary karaoke player.
-
-The Player APK is more than 300 MB mainly because it includes two offline AI models:
-
-- An offline vocal and instrumental splitter for MP3 songs
-- An offline AI lyrics creator for generating Enhanced LRC lyrics
-
-These tools allow an MP3 legally owned by the user to be processed into an instant karaoke song.
-
-The normal AI workflow is:
-
-1. Select an MP3 song.
-2. Separate the original recording into vocal and instrumental tracks.
-3. Analyze the isolated vocal track.
-4. Generate synchronized Enhanced LRC lyrics.
-5. Review or quickly edit the generated lyrics when necessary.
-6. Play the instrumental track with progressive karaoke highlighting.
-
-AI processing is performed locally on the Android device. Songs do not need to be uploaded to an online transcription or stem-separation service.
-
-Processing speed depends on the device, song duration, thermal condition, and available storage.
-
----
+> The folder may contain experimental builds. Preserve your current validated APK, source archive, and user data before trying a newer gate. The placeholder above is not a working download URL.
 
 ## Screenshots
 
-![KaraokeHD Features](https://github.com/sempogi/Android-Karaoke/blob/main/Screenshot_2026-11-18-01-24-16-493_com.functional.mauikaraoke.jpg)
+Screenshots can be stored under `docs/images/`:
 
-Additional screenshots are stored in:
+| Overview | Player | Remote |
+|---|---|---|
+| ![KaraokeHD overview](docs/images/karaokehd-hero.png) | ![KaraokeHD Player](docs/images/karaokehd-player.png) | ![KaraokeHD Remote](docs/images/karaokehd-remote.png) |
 
-```text
-docs/
-`-- images/
-    |-- karaokehd-hero.png
-    |-- karaokehd-features.png
-    |-- karaokehd-player.png
-    |-- karaokehd-remote.png
-    |-- karaokehd-mp3-lrc.png
-    |-- karaokehd-ai-tools.png
-    |-- karaokehd-multisf2.png
-    |-- karaokehd-recorder.png
-    |-- karaokehd-background-manager.png
-    |-- karaokehd-kar-editor.png
-    `-- karaokehd-musicxml.png
-```
+Additional planned images: `karaokehd-features.png`, `karaokehd-mp3-lrc.png`, `karaokehd-ai-tools.png`, `karaokehd-multisf2.png`, `karaokehd-recorder.png`, `karaokehd-background-manager.png`, `karaokehd-kar-editor.png`, and `karaokehd-musicxml.png`.
+
+> Image references are relative to the GitHub repository. Add the corresponding files to `docs/images/` to display them.
 
 ---
 
-## Download
+# Three MIDI Synthesizer Engines
 
-Prebuilt KaraokeHD Player and Remote packages, test releases, and related project files are available from the official project folder:
+**This is a major architectural expansion:** KaraokeHD is no longer limited to two synthesis engines. The current Player source exposes three engine selections through its Android audio service.
 
-### [Download KaraokeHD from Google Drive](https://drive.google.com/drive/folders/1uzKgq8kEgkySe327vFV9i20q6Q9_ZzFi?usp=sharing)
+| Engine | Sound source | Main character | Typical use |
+|---|---|---|---|
+| **MeltySynth** | User-supplied SF2 SoundFonts | KaraokeHD-controlled MIDI compatibility and instrument behavior | Predictable playback, custom assignments, expressive MIDI handling |
+| **FluidSynth** | User-supplied SF2 SoundFonts | Alternative native synthesis and SoundFont rendering | Broad SF2 experimentation and a different synthesis character |
+| **TiMidity++** | GUS `.PAT` patch sets, including the configured EAWPATS workflow | Classic patch-based sample synthesis | Comparing legacy-style MIDI playback against the SF2 engines |
 
-> Packages in the download folder may include experimental and device-testing builds. Preserve your current validated APK and source package before installing or testing a newer gate.
+The engines are alternatives, not three simultaneous layers that must all be active. Their audio output, instrument mapping, and available controls may differ. Results depend on the selected engine, sound library, MIDI file, and Android device.
 
-### Important Download Notice
+## 1. MeltySynth
 
-KaraokeHD packages do **not** include:
+MeltySynth is the carefully controlled KaraokeHD synthesis path. It integrates the Player's MIDI compatibility handling, SoundFont selection, channel authority, and mixer workflow. Special handling for expressive guitar parts, including pitch bends, is part of the project's playback experiments.
 
-- Third-party SoundFont `.sf2` audio libraries
-- Commercial MIDI or KAR song collections
-- Copyrighted karaoke lyrics
-- Licensed background music
-- Copyrighted photographs or videos
-- Third-party media collections
+Choose MeltySynth when you want:
 
-Users must provide their own legally obtained SoundFont and media files.
+- Controlled instrument selection and per-song overrides.
+- Multi-SF2 experimentation.
+- Predictable behavior with KaraokeHD's MIDI compatibility logic.
+- Direct integration with channel controls.
 
-The large APK size is caused primarily by KaraokeHD's included offline AI processing models, not by bundled commercial songs, SoundFonts, lyrics, photographs, or background videos.
+## 2. FluidSynth
 
----
+FluidSynth provides an alternative native SF2 synthesis path. It supports SoundFont-based playback and the Player's FluidSynth-specific channel/mixer authority mechanisms.
 
-## Main Components
+Choose FluidSynth when you want:
 
-### KaraokeHD Player
+- Another rendering character for the same MIDI song.
+- Broad SF2 compatibility experiments.
+- Multi-SF2 instrument selection.
+- A less manually tuned starting point for some SoundFont collections.
 
-![KaraokeHD Player](Screenshot_2026-11-18-01-23-16-113_com.functional.mauikaraoke.jpg)
+## 3. TiMidity++ — New Major Engine
 
-The Player is the main Android karaoke engine.
+**TiMidity++ adds classic GUS `.PAT` patch-based MIDI playback to KaraokeHD.** The current source includes a native TiMidity++ playback path, configuration handling, and a dedicated tuner page.
 
-It handles:
+The bundled configuration workflow includes `gus.zip` and a patch configuration set with files such as `default.cfg`, `gravis.cfg`, `gsdrums.cfg`, `gssfx.cfg`, and `xgmap2.cfg`. The runtime configuration gives the EAWPATS bank-0 mapping priority in the inspected implementation.
 
-- MIDI and KAR playback
-- MP3 playback with standard or Enhanced LRC lyrics
-- Offline vocal and instrumental separation
-- Offline AI-assisted Enhanced LRC creation
-- Multi-SF2 audio rendering
-- Dual synthesizer engines
-- Synchronized progressive karaoke lyrics
-- Local song catalog management
-- Queue and Auto Queue control
-- Real-time 16-channel MIDI manipulation
-- Automatic device-based microphone calibration
-- Low-latency microphone monitoring
-- Singing-score capture and calculation
-- Music-only and music-plus-vocal recording
-- Background images and decorative video
-- Song-specific background video assignment
-- Camera and photo backgrounds
-- Remote commands from the companion app
-- Protected MIDI/KAR upload and replacement
-- Idle song-list presentation
+Capabilities represented in the current code include:
 
-### KaraokeHD Remote
+- Native TiMidity++ MIDI rendering with Android audio output.
+- GUS `.PAT` patch inventory and configuration.
+- EAWPATS-oriented General MIDI instrument mapping.
+- Drum-bank and percussion-patch configuration.
+- A dedicated **TiMidity++ Tuner** for patch-level experimentation.
+- Tuner adjustments for gain, pan, detune, release rate, and loop/envelope options, with a reset-to-default workflow.
+- Playback position and completion integration with the KaraokeHD Player.
 
-![KaraokeHD Remote](Screenshot_2026-11-18-01-48-52-846_com.functional.karaokehd.controller.jpg)
+**Important:** TiMidity++ uses GUS patch assets rather than treating the SF2 catalog as its native sound source. Do not assume SF2 bank/program settings apply identically to this engine. Some mixer or instrument-management behaviors are engine-specific and should be validated separately.
 
-The separate Remote companion app is not limited to basic playback control. Many of KaraokeHD's advanced companion functions are available through the Remote APK.
+### Comparing the three engines
 
-It provides:
-
-- Automatic Player discovery
-- Manual Player address configuration
-- Local catalog synchronization
-- Fast SQLite-backed song search
-- Numeric song selection
-- Remote play, pause, stop, seek, and queue control
-- Queue clearing and Auto Queue control
-- MIDI channel monitoring and control
-- Lyric-color selection
-- Background dimmer control
-- Photo upload and management
-- Front- and rear-camera background sources
-- MIDI/KAR uploading
-- Integrated MIDI/KAR Lyrics Editor
-- MusicXML opening, rendering, playback, and score display
-- Wireless microphone operation
-- Advanced MIDI, audio, display, and Player controls
+1. Load the same MIDI/KAR song.
+2. Select one engine and its compatible sound source.
+3. Keep the output route and volume conditions as consistent as practical.
+4. Compare instrument mapping, percussion, timing, expression, and CPU usage.
+5. Repeat with the other engines without assuming identical patch or preset names.
 
 ---
 
-## MIDI and KAR Karaoke
+# Why Is the APK More Than 300 MB?
 
-KaraokeHD renders MIDI and KAR files directly on Android using user-supplied SF2 SoundFonts.
+KaraokeHD is not an ordinary karaoke player. Large experimental Player APKs include substantial offline AI model assets, particularly for:
 
-Playback capabilities include:
+1. **Vocal and instrumental separation** from MP3 audio.
+2. **AI-assisted lyric creation** and Enhanced LRC synchronization.
 
-- Local MIDI and KAR loading
-- Minimized and background playback
-- Accurate playback-position tracking
-- Pause, resume, stop, and seek
-- Automatic transition to the next queued song
-- Persistent foreground playback notification
-- Android audio output
-- Configurable local SF2 selection
-- Multiple SF2 catalogs
-- Per-song instrument overrides
-- Real-time 16-channel manipulation
+The current source also includes native audio components and assets for multiple playback engines. Actual APK size varies by build, architecture, packaging settings, and included models.
 
----
+### Offline MP3-to-karaoke workflow
 
-## MP3-LRC Karaoke
+1. Select an MP3 that you legally own or are authorized to use.
+2. Separate vocals from accompaniment locally.
+3. Analyze the isolated vocal track.
+4. Generate synchronized Enhanced LRC lyrics.
+5. Review or correct words and timing.
+6. Play the instrumental track with progressive highlighting.
 
-KaraokeHD supports MP3 karaoke with:
-
-- Standard line-timed LRC lyrics
-- Enhanced LRC lyrics
-- Progressive word-level synchronization
-- Instrumental tracks created by the offline splitter
-- Existing downloaded LRC lyrics
-- AI-generated Enhanced LRC lyrics
-- User-reviewed or manually corrected lyrics
-
-An available LRC may be downloaded and used directly. If the downloaded or existing LRC is missing, incorrectly timed, too coarse, or contains incorrect words, the AI lyrics workflow can create a replacement Enhanced LRC from the isolated vocal track.
-
-![MP3 Enhanced LRC Playback](Screenshot_2026-11-18-01-39-11-142_com.functional.mauikaraoke.jpg)
+The intended AI processing workflow runs locally rather than requiring an online transcription or stem-separation service. Processing time depends on song length, CPU, memory, storage, and thermal conditions. Generated lyrics may still need human correction.
 
 ---
 
-## Offline AI Karaoke Creation
+# Main Components
 
-KaraokeHD can process an MP3 legally owned or authorized for use by the user and prepare it for karaoke playback.
+## KaraokeHD Player
 
-### Offline Vocal and Instrumental Splitter
+The Player is the primary Android playback and library authority. Its capabilities include:
 
-The splitter creates separate working tracks for:
+- MIDI/KAR playback using **MeltySynth, FluidSynth, or TiMidity++**.
+- MP3 playback with standard or Enhanced LRC lyrics.
+- Offline AI vocal/instrumental splitting and Enhanced LRC creation.
+- Multi-SF2 catalog and per-song instrument assignments.
+- Real-time 16-channel MIDI monitoring, mute/solo, instrument control, and master EQ.
+- Local song catalog, numeric selection, queue, and Auto Queue.
+- Saved Favorites and Recently Played history.
+- Experimental Player-local playlist manager with search, editing, PLAY NOW, and QUEUE.
+- Microphone calibration, monitoring, singing-score capture, and performance recording.
+- Background image, camera, and song-assigned video management.
+- Remote-control endpoints and protected MIDI/KAR replacement.
 
-- Instrumental or accompaniment audio
-- Isolated vocal audio
+## KaraokeHD Remote
 
-The instrumental track may be used for karaoke playback. The isolated vocal track provides a cleaner source for AI lyrics analysis.
+The separate Remote companion app extends the Player with:
 
-### Enhanced LRC Creator
+- Automatic Player discovery and manual address setup.
+- Local SQLite-backed song search and catalog synchronization.
+- Numeric song selection and play/pause/stop/seek/queue commands.
+- Auto Queue and queue-clearing controls.
+- MIDI channel monitoring and instrument-related controls.
+- Lyric color and background dimmer settings.
+- Media/photo upload and camera background management.
+- Integrated MIDI/KAR lyric repair and protected return to the Player.
+- MusicXML score display, playback, part selection, and active-measure following.
+- Wireless microphone input and advanced audio/display controls.
 
-The AI lyrics creator uses the available vocal track to generate synchronized Enhanced LRC.
-
-Enhanced LRC provides more detailed synchronization than ordinary line-level LRC and allows progressive word-level highlighting during playback.
-
-Generated or downloaded lyrics may still require review because transcription accuracy can be affected by:
-
-- Pronunciation
-- Vocal effects
-- Multiple singers
-- Background vocals
-- Language mixing
-- Unusual phrasing
-- Noisy source material
-- Overlapping instruments
-- Incorrect source audio
-
-KaraokeHD provides editing assistance for correcting generated or downloaded lyrics.
-
-![Offline AI Karaoke Tools](Screenshot_2026-11-18-01-23-05-062_com.functional.mauikaraoke.jpg)
-
----
-
-## Synchronized Karaoke Lyrics
-
-The Player reads lyric and text events embedded in MIDI and KAR files and supports external lyrics for MP3 playback.
-
-Supported presentation behavior includes:
-
-- Uppercase lyric display
-- Progressive highlighting
-- Word-level Enhanced LRC highlighting
-- Line and screen-break markers
-- Instrumental and interlude banners
-- Countdown before the first lyric
-- Configurable lyric fill colors
-- Remote lyric-color control
-- Guide-channel detection and mute support
-- Continuous MP3-LRC playback timing
-- Compact portrait and landscape layouts
+The Player remains authoritative for library data, kiosk authorization, and supported remote operations.
 
 ---
 
-## Multi-SF2 Instrument Catalog
+# MIDI, KAR, and MP3-LRC Karaoke
 
-KaraokeHD is not limited to a single SoundFont.
+## MIDI/KAR playback
 
-Multiple `.sf2` files may be loaded, inspected, and managed as one searchable instrument catalog.
+- Local MIDI/KAR loading and indexed six-digit song codes.
+- Pause, resume, stop, seek, and automatic transition to the next queued song.
+- Playback-position reporting and Android foreground playback support.
+- Multiple compatible SoundFonts for SF2 engines; GUS patches for TiMidity++.
+- Per-song instrument overrides and real-time 16-channel manipulation where supported.
+- Guide-channel detection and mute/solo options.
 
-KaraokeHD can automatically search across the available SF2 catalog and select an appropriate:
+## MP3-LRC playback
 
-- SoundFont
-- Bank
-- Program
-- Instrument
+- Standard line-timed LRC and Enhanced LRC.
+- Word-level progressive highlighting and synchronized scrolling.
+- Existing or downloaded LRC files, or locally generated replacements.
+- Manual lyric review and correction for transcription/timing errors.
+- Instrumental playback using locally separated accompaniment tracks.
 
-A single MIDI or KAR song may use instruments from several different SF2 files.
+## Progressive lyrics and stage presentation
 
-For example:
-
-- Piano may come from one SF2.
-- Guitar may come from another SF2.
-- Bass may use a third SF2.
-- Channel 10 drums may use a dedicated drum-oriented SoundFont.
-
-Only SF2 files placed inside the designated KaraokeHD `sf2` folder are available for cataloging and selection.
-
----
-
-## Real-Time 16-Channel Mixer
-
-KaraokeHD provides control over all 16 standard MIDI channels.
-
-Each active channel can display:
-
-- Channel number
-- Detected instrument
-- Active SF2
-- Bank and program
-- Manual instrument assignment
-- Guide-channel confidence
-- Mute state
-- Solo state
-- Percussion state
-
-Mixer functions include:
-
-- Persistent channel mute
-- Channel solo
-- Manual melodic instrument assignment
-- Per-song instrument overrides
-- Real-time instrument reassignment
-- Moving a channel between available SF2 files
-- Bank and program selection
-- Karaoke guide-channel control
-- Master equalization
-- Remote channel-state reporting
-
-Manual instrument assignments may remain authoritative instead of being immediately replaced by later automatic program events.
-
-![Multi-SF2 Channel Mixer](Screenshot_2026-11-18-01-42-43-965_com.functional.mauikaraoke.jpg)
+KaraokeHD supports uppercase lyrics, token/word highlighting, line and screen-break markers, instrumental/interlude banners, countdowns, configurable lyric-fill colors, and compact portrait/landscape presentation. Timing and visual behavior may vary by playback mode.
 
 ---
 
-## Dual Synthesizer Engines
+# Multi-SF2 and Real-Time MIDI Mixer
 
-KaraokeHD provides two MIDI synthesizer engines.
+The SF2 engines can work with multiple user-supplied `.sf2` files. The Player catalogs instruments by SoundFont, bank, and program, allowing different channels to draw instruments from different SF2 files.
 
-### MeltySynth
+The 16-channel mixer can expose channel number, detected instrument, SF2/bank/program where applicable, guide-channel confidence, mute, solo, percussion, and manual assignment state. Manual assignments may remain authoritative rather than being immediately replaced by subsequent MIDI program events.
 
-MeltySynth is the carefully controlled KaraokeHD playback engine.
+### Drum-kit inventory
 
-KaraokeHD applies special handling for guitar performance, including expressive pitch bends and instrument behavior intended to make MIDI guitar parts sound more natural and less like basic General MIDI playback.
+For SF2 playback, KaraokeHD can inspect percussion presets in bank 128 instead of relying only on a fixed list. Examples may include Standard, Room, Power, Electronic, TR-808, Jazz, Brush, Orchestra, and custom kits, depending on the SoundFont.
 
-MeltySynth is suitable when the user wants:
-
-- Predictable KaraokeHD behavior
-- Controlled instrument selection
-- Carefully handled guitar performance
-- Manual channel authority
-- Direct mixer integration
-
-### FluidSynth
-
-FluidSynth is the convenient alternative for users who prefer an easier route to rich SoundFont playback with less manual adjustment.
-
-It is suitable when the user wants:
-
-- Broad SoundFont compatibility
-- Fast instrument setup
-- Multi-SF2 operation
-- Fuller playback with less manual adjustment
-- An alternative synthesis character
-
-Users may select the engine that best fits the song, SoundFont collection, and preferred playback style.
+General MIDI convention uses Channel 10 for percussion. TiMidity++ has its own GUS patch/drum mapping, so its configuration should be evaluated separately from SF2 preset inventory.
 
 ---
 
-## Dynamic SF2 Drum Kit Inventory
+# Microphone, Scoring, and Recording
 
-Manual Channel 10 selection is not limited to a hard-coded drum-kit list.
+## Microphone and automatic calibration
 
-KaraokeHD inspects available SoundFonts and lists percussion presets found in SF2 bank 128.
+KaraokeHD evaluates the active audio route to compensate for device-specific timing. On supported devices, native low-latency monitoring can provide very small perceived delay. Actual results depend on Android audio implementation, USB/wired/Bluetooth routing, buffering, and device load. Wired or suitable low-latency USB input is generally preferable for live monitoring.
 
-Depending on the loaded SoundFonts, the available list may include:
+## Singing score
 
-- Standard Drum Kit
-- Room Drum Kit
-- Power Drum Kit
-- Electronic Drum Kit
-- TR-808 Drum Kit
-- Jazz Drum Kit
-- Brush Drum Kit
-- Orchestra Drum Kit
-- SFX Drum Kit
-- Custom SoundFont drum kits
+The scoring architecture collects a lightweight timestamped microphone performance trace during playback, including detected note, frequency, confidence, input level, timing, and silence. After the song, it can compare that trace against MIDI reference notes and chords, considering pitch, octave equivalence, timing, partial and sustained matches, confidence, and missing input. This avoids running the full score comparison continuously in the audio playback path.
 
-Each detected kit is displayed using its available preset name and program number.
+## Performance recorder
 
-### Automatic Drum Selection
-
-For simple operation, KaraokeHD may use an automatic fallback order such as:
-
-1. Power Drum Kit
-2. Jazz Drum Kit
-3. Standard Drum Kit
-
-Manual mode exposes the detected drum-kit inventory of the available SoundFont catalog.
-
-### General MIDI Compatibility
-
-KaraokeHD follows the established General MIDI convention that uses Channel 10 for percussion.
-
-The underlying MIDI protocol can technically route other musical data through any channel, but the General MIDI convention provides more predictable percussion playback across compatible MIDI files, synthesizers, and SoundFonts.
+The Player supports music-only recording when microphone functions are off, and music-plus-vocal recording when microphone capture is active. The current design uses separate PCM stems and offline final mixing rather than relying on uncontrolled speaker-loopback capture.
 
 ---
 
-## Microphone and Automatic Calibration
+# Saved Playlists and Auto Queue
 
-KaraokeHD includes local microphone monitoring and automatic device-based calibration.
+KaraokeHD maintains **Favorites** and **Recently Played** data in Player-managed JSON files (`favorites.json` and `recently-played.json`). Recent history records play counts and timestamps.
 
-The calibration process evaluates the active device and audio route so KaraokeHD can compensate for device-specific microphone and output timing.
+The latest **Gate P.1/P.1.1** source adds an experimental Player-local manager accessible through Karaoke Controls, with Favorites and Recently Played tabs:
 
-On supported low-latency devices, this allows microphone monitoring with almost zero perceived delay.
+- Search by song code or title.
+- Add/remove Favorites.
+- Review and remove recent entries, or clear history with confirmation.
+- Play a saved song directly or add it to the queue.
+- Use the existing Player playlist action and authorization path.
 
-Actual latency may still be affected by:
+**Status:** This UI gate is prepared in source and has received a reported compiler correction, but it is **not described here as device-tested or stable**. Remote and Player releases can advance independently; verify the corresponding APK before claiming parity.
 
-- Android device audio implementation
-- Wired or wireless microphone type
-- USB audio interface
-- Bluetooth codec and buffering
-- Selected input and output route
-- Device processing load
-
-A wired microphone, wired headset, or compatible low-latency USB audio interface normally provides the best monitoring result. Bluetooth audio may introduce additional delay outside KaraokeHD's direct control.
-
-The microphone may be used for:
-
-- Live vocal monitoring
-- Singing-score input
-- Music-plus-vocal performance recording
-- Wireless microphone input from the Remote app
+Auto Queue and kiosk/NFC authorization remain separate responsibilities. Automated filler behavior should not be confused with manually requested playback or queue actions.
 
 ---
 
-## Singing Score
+# Background Video Manager
 
-KaraokeHD can analyze a singer's microphone performance.
+Videos in the designated `background` folder can be scanned and used as:
 
-The scoring architecture uses the MIDI song as the musical reference and records a lightweight timestamped microphone performance trace during playback.
+- **General:** Available for background rotation across songs.
+- **Assigned Only:** Restricted to linked songs.
 
-The trace may contain:
-
-- Detected note
-- Frequency
-- Confidence
-- Input level
-- Timing
-- Silence or no-input periods
-
-Final comparison and score calculation are performed after the song rather than continuously during playback. This reduces unnecessary real-time processing during the performance.
-
-Scoring can consider:
-
-- Pitch matching
-- Octave-equivalent notes
-- Chord matches
-- Timing
-- Partial matches
-- Sustained-note matches
-- Detection confidence
-- Silence and missing-input periods
+Many-to-many assignment is supported: one video may serve multiple songs, and one song may have multiple videos. Song-specific assignments can take priority over general rotation. Camera and photographic backgrounds are also available in supported Player modes.
 
 ---
 
-## Performance Recorder
+# MIDI/KAR Lyrics Editor and Protected Replacement
 
-KaraokeHD includes a built-in recorder for saving karaoke performances.
+The Remote's integrated editor supports a practical repair workflow inspired by Karakan:
 
-The recorder can capture:
+1. Find the song in the Remote catalog.
+2. Download the authoritative Player MIDI/KAR file.
+3. Preserve the six-digit code and expected filename.
+4. Edit text, line/screen markers, and token timing.
+5. Preview locally using supported playback controls.
+6. Save, reparse, and perform round-trip validation.
+7. Upload the validated replacement.
 
-- Music or instrumental audio only
-- Music or instrumental audio together with microphone vocal
-
-When microphone functions are disabled, KaraokeHD can create a music-only recording without a microphone stem.
-
-When microphone monitoring or scoring capture is active, KaraokeHD can create a complete music-and-vocal performance.
-
-Processed music and vocal streams may be maintained separately before final mixing. This allows KaraokeHD to produce a cleaner final recording than directly capturing uncontrolled speaker output.
-
-![KaraokeHD Recorder](Screenshot_2026-11-18-01-45-38-549_com.functional.mauikaraoke.jpg)
+The Player verifies catalog association, expected filename, file structure, staged readability, and final integrity, and preserves rollback protection around supported replacements. Editing does not change copyright ownership or licensing requirements.
 
 ---
 
-## Background Video Manager
+# MusicXML and Wireless Microphone
 
-KaraokeHD includes a Background Video Manager for organizing and controlling the videos shown on the karaoke stage.
+The Remote can open MusicXML as a musical score with part selection, SF2-based playback, percussion, seeking, playback-speed control, active-measure highlighting, and automatic score following.
 
-Background videos may operate in two primary modes:
-
-### General
-
-General videos are available as rotating backgrounds and may play during any song without a specific assignment.
-
-### Assigned Only
-
-A background video can be assigned to one song or to a selected group of songs.
-
-An assigned-only video plays only when one of its linked songs is active.
-
-The manager supports many-to-many assignments:
-
-- One video may be assigned to several songs.
-- One song may have several assigned videos.
-- Unassigned songs may continue using the general background collection.
-- A song-specific assignment may take priority over general background rotation.
-
-This allows users to prepare matching videos for particular songs, performers, genres, events, or presentations without affecting the rest of the karaoke library.
-
-Background videos must be stored inside the designated `background` folder and scanned before they become available.
-
-![Background Video Manager](Screenshot_2026-11-18-01-47-33-003_com.functional.mauikaraoke.jpg)
+The Remote may also act as a wireless microphone source for the Player. Network quality and buffering influence latency; local wired or low-latency USB microphones remain preferable for the tightest live-monitoring response.
 
 ---
 
-## Integrated MIDI/KAR Lyrics Editor
+# Song Catalog and Initial Installation
 
-The Remote includes an integrated workspace for repairing MIDI and KAR lyrics without manually transferring working files between devices.
+The Player uses a local SQLite song catalog with six-digit codes, filename-derived title/artist display, cursor-paged searching, synchronization, rebuild, and supported import/export/update operations.
 
-The editor is inspired by the practical lyric-editing workflow of Karakan.
+## 1. Select a storage location
 
-The normal workflow is:
-
-1. Search for a song in the Remote catalog.
-2. Open the song in the KAR Editor.
-3. Download the authoritative MIDI or KAR file from the Player.
-4. Preserve its song code, filename, and Player information.
-5. Edit lyric text and karaoke markers.
-6. Adjust individual lyric-event timing.
-7. Preview the edited file locally.
-8. Save and reparse the repaired file.
-9. Perform round-trip validation.
-10. Upload the validated replacement to the Player.
-
-Editor capabilities include:
-
-- MIDI/KAR lyric extraction
-- Token-based lyric workspace
-- Text repair
-- Line-break and screen-break markers
-- Per-token timing offsets
-- Local SF2 playback preview
-- Seek and resume-from-token controls
-- Current and next lyric preview
-- Persistent editing workspaces
-- Delayed upload support
-- Round-trip validation
-- Protected Player replacement
-
-![MIDI KAR Lyrics Editor](Screenshot_2026-11-18-01-49-05-468_com.functional.karaokehd.controller.jpg)
-
----
-
-## Protected MIDI/KAR Replacement
-
-KaraokeHD does not directly overwrite a Player song without validation.
-
-The replacement process verifies:
-
-- Six-digit catalog code
-- Expected filename
-- Original catalog association
-- Uploaded MIDI/KAR structure
-- Staged-file readability
-- Final committed-file integrity
-
-The Player creates a backup before replacement and retains rollback protection if validation or file commitment fails.
-
-Editing or replacing a file through KaraokeHD does not alter the copyright ownership or licensing requirements of that file.
-
----
-
-## MusicXML and Real Music-Sheet Display
-
-The Remote companion can open and render MusicXML as an actual musical score.
-
-MusicXML capabilities include:
-
-- Standalone MusicXML opening
-- Score rendering
-- Part selection
-- MusicXML playback
-- SF2-based playback
-- Percussion support
-- Seek control
-- Playback-speed control
-- Active-measure highlighting
-- Automatic score following
-
-This allows the Remote to operate as more than a karaoke controller. It can also act as a portable music-score viewer and playback tool.
-
-![MusicXML Score View](Screenshot_2026-11-18-01-52-27-212_com.functional.karaokehd.controller.jpg)
-
----
-
-## Wireless Microphone
-
-The Remote companion may also operate as a wireless microphone input for the Player.
-
-This extends the companion app beyond ordinary remote commands and allows the Android Remote device to participate directly in a karaoke session.
-
-Wireless audio performance depends on:
-
-- Network quality
-- Device processing capability
-- Wireless interference
-- Audio routing
-- Input and output buffering
-
-For the lowest possible live-monitoring latency, a local wired or low-latency audio input remains preferable.
-
----
-
-## Song Catalog
-
-KaraokeHD uses a local SQLite catalog for fast song searching and remote operation.
-
-Catalog behavior includes:
-
-- Six-digit song codes
-- Filename-derived title and artist display
-- Cursor-paged searching
-- Manual catalog synchronization
-- New-song synchronization
-- Full subfolder rebuild
-- Catalog export
-- Validated catalog import
-- Immediate catalog update after supported uploads
-
-The normal organization workflow is:
-
-1. Analyze
-2. Sync New
-3. Stop and organize when required
-4. Restart the Player
-
----
-
-## Initial Installation
-
-### 1. Select the Main Storage Location
-
-On first setup, select the storage location that KaraokeHD will use.
-
-KaraokeHD automatically creates its working structure inside that location:
+On first setup, choose the main KaraokeHD storage location. The expected library structure is:
 
 ```text
 KaraokeHD/
-`-- karaoke/
-    |-- sf2/
-    |-- background/
-    `-- karaoke/
+└── karaoke/
+    ├── sf2/         # User-supplied SF2 SoundFonts
+    ├── background/  # Background videos
+    └── karaoke/     # MIDI/KAR library and subfolders
 ```
 
-Folder purposes:
+## 2. Add MIDI/KAR songs
 
-```text
-sf2/
-    Stores the SoundFont files used for MIDI and KAR playback.
-    Multiple SF2 files may be placed in this folder.
+Place at least one valid MIDI or KAR file in the inner `karaoke` library (including supported subfolders or ZIP-based organization). Initial catalog creation needs a valid song and may create `karaokeHD.db`. If no valid song is found, add one and rerun setup.
 
-background/
-    Stores background videos used by the video stage and
-    Background Video Manager.
+## 3. Allow initial setup restarts
 
-karaoke/
-    Stores the MIDI and KAR song library.
-```
+Directory creation, storage checks, catalog initialization, and sound-library verification may require restarts in experimental builds.
 
-### 2. Add at Least One MIDI or KAR File
+## 4. Configure the selected MIDI engine
 
-Put MIDI or KAR files inside the inner `karaoke` folder.
+- **MeltySynth / FluidSynth:** Add legally obtained `.sf2` files under `KaraokeHD/karaoke/sf2/`, then select/verify them through the Player's SF2 workflow (for example, `System > Technical Info > Select SF2`, where available).
+- **TiMidity++:** Use the dedicated TiMidity++ configuration/tuner workflow. Its native playback source is the GUS `.PAT` patch configuration, not the SF2 folder. The current code prepares its GUS assets from `gus.zip` into the runtime configuration area.
 
-Users may:
+## 5. Scan background videos
 
-- Create folders named `midi_a` through `midi_zzz` and place MIDI or KAR files inside them.
-- Put bulk ZIP packages containing MIDI or KAR songs inside one of those folders.
-
-During initial setup, KaraokeHD builds its working structure and creates:
-
-```text
-karaokeHD.db
-```
-
-At least one valid MIDI or KAR file must be available during initialization.
-
-If no MIDI or KAR file is detected, setup will display an error and the song index cannot be completed.
-
-To continue:
-
-1. Add at least one MIDI or KAR file.
-2. Restart KaraokeHD.
-3. Run the initial setup again.
-
-Only one valid MIDI or KAR file is required to initiate the system.
-
-### 3. Allow Initial Restarts
-
-KaraokeHD may restart several times while creating directories, checking storage access, building `karaokeHD.db`, and initializing its components.
-
-This is normal during the first installation.
-
-### 4. Add and Select SoundFonts
-
-Copy the required `.sf2` files into:
-
-```text
-KaraokeHD/karaoke/sf2/
-```
-
-Then open:
-
-```text
-System > Technical Info > Select SF2
-```
-
-Only SoundFont files stored inside the designated `sf2` folder are available to KaraokeHD.
-
-Select and verify the available SF2 files. KaraokeHD catalogs their banks, programs, and instruments for use by the Multi-SF2 system.
-
-The system may restart again after SF2 verification and loading.
-
-### 5. Add and Scan Background Videos
-
-Put background videos inside:
-
-```text
-KaraokeHD/karaoke/background/
-```
-
-During the first boot, the video stage may remain black because the background library has not yet been initialized.
-
-Open:
-
-```text
-System > Video > Scan
-```
-
-After the scan, detected videos become available to the video stage and Background Video Manager.
-
-They may then be used as general rotating backgrounds or assigned to specific songs or groups of songs.
-
-> Initial database creation, SF2 verification, background scanning, and repeated restarts are normally required only during the first installation.
+Put videos in `KaraokeHD/karaoke/background/`, then run the Player's video scan (for example, `System > Video > Scan`). A black video stage before the initial scan may simply indicate that no background source has been initialized.
 
 ---
 
-## Building the Project
+# Building from Source
 
 ### Requirements
 
-- Windows
-- .NET SDK with the Android workload
-- Android SDK
-- Android ARM64 device or compatible test environment
-- User-supplied and legally obtained SF2 SoundFont files
-- Adequate storage for AI models, temporary stems, recordings, and media
+- Windows and a compatible .NET SDK with the Android/.NET MAUI workload.
+- Android SDK and an ARM64 Android test device or compatible environment.
+- Sufficient space for native libraries, AI models, temporary stems, and recordings.
+- User-supplied media and SoundFonts where required.
 
-The preferred APK build process:
+The source project targets **`net10.0-android`**. The inspected source metadata reports display version **`0.3.8.35.470`**, Android build **`38870`**. These are **source-package identifiers, not proof of a validated APK release**.
+
+Preferred laboratory APK build process:
 
 1. Clear `bin` and `obj`.
-2. Force package restoration.
-3. Publish for `net10.0-android`.
-4. Target `android-arm64`.
-5. Use Debug APK output for laboratory device testing when appropriate.
-6. Disable fast deployment.
-7. Embed required managed assemblies.
-8. Locate the newest generated APK.
-9. Copy the APK beside the build script using a clear release-specific filename.
+2. Force package restore.
+3. Publish `net10.0-android` for `android-arm64` in Debug APK mode when appropriate.
+4. Disable fast deployment and embed required managed assemblies.
+5. Find the newest APK and copy it beside the build script with a release-specific filename.
+6. Compile and device-test before promoting the gate.
+
+The source includes `build.ps1` and `build-x86_64.ps1`; use the appropriate target for the test device and validate the scripts in your Windows environment.
 
 ---
 
-## SoundFont Requirement
+# Media, Copyright, and SoundFont Notice
 
-KaraokeHD requires one or more compatible `.sf2` SoundFonts for MIDI and KAR audio rendering.
+KaraokeHD does **not** grant ownership or redistribution rights to media processed or played through the application. Users must provide legally obtained or authorized MP3, MIDI, KAR, SF2, LRC, MusicXML, images, and videos, and comply with their licenses and applicable laws.
 
-**No third-party SoundFont audio files are included, hosted, mirrored, or distributed with KaraokeHD.**
+KaraokeHD does not distribute third-party commercial song collections, copyrighted karaoke lyrics, or third-party SF2 SoundFont libraries as a music bundle. **The TiMidity++ implementation includes GUS patch assets/configuration in the inspected source; those assets have their own provenance and licensing considerations and should not be conflated with the absence of third-party SF2 files.**
 
-SoundFont files may contain:
-
-- Recorded instrument samples
-- Synthesized audio material
-- Preset definitions
-- Proprietary instrument libraries
-- Other copyrighted or licensed content
-
-To avoid unauthorized redistribution, KaraokeHD does not provide third-party SoundFont files.
-
-Users must:
-
-1. Obtain SF2 SoundFonts from legitimate sources.
-2. Review and follow each SoundFont's license.
-3. Confirm that they are permitted to use the files on their device.
-4. Avoid redistribution unless the license explicitly permits it.
-5. Place the SoundFonts inside KaraokeHD's designated `sf2` folder.
-6. Verify and select them through the Player's SF2 workflow.
-
-KaraokeHD supports standard SF2 files containing uncompressed 16-bit PCM samples.
-
-SF3 and other compressed SoundFont formats are not currently supported unless explicitly added and validated by a later development gate.
+Vocal separation, transcription, recording, editing, and format conversion do not alter ownership, public-performance rights, or redistribution restrictions.
 
 ---
 
-## Release and Gate Information
+# Release and Gate Information
 
-KaraokeHD evolves through protected, device-tested development gates.
-
-Because experimental Player and Remote builds may advance independently, the most recent APK is not automatically considered the most stable release.
+KaraokeHD evolves through protected, device-tested development gates. Player and Remote versions may advance independently, and the newest source archive is not necessarily the most stable APK.
 
 For each published gate, record:
 
-- Gate name
-- Display version
-- Android build number
-- Target architecture
-- Source package name
-- Source SHA-256
-- APK name
-- APK SHA-256
-- Device-test status
-- Preserved behavior
-- Known limitations
+- Gate name and scope.
+- Display version and Android build number.
+- Architecture, source package, and source SHA-256.
+- APK filename and SHA-256.
+- Compilation and device-test status.
+- Preserved behavior, known limitations, and rollback checkpoint.
 
-Detailed gate information should be placed in:
-
-- GitHub Releases
-- A dedicated `CHANGELOG.md`
-- The official Google Drive release folder
-- Release-specific notes supplied with each package
-
-This keeps the main README accurate without locking it to an older development checkpoint.
+Maintain detailed gate histories in GitHub Releases, `CHANGELOG.md`, and release-specific notes. The latest inspected **P.1.1** package contains the Player playlist manager and a compiler-delegate correction; its device validation remains pending.
 
 ---
 
-## Project Philosophy
+# Project Philosophy and History
 
-KaraokeHD follows several practical development principles:
+KaraokeHD is a long-running personal laboratory project. Its lineage includes VB6 karaoke experiments beginning around 2004, PSP/TiMidity work, Java phones, Symbian, Python/Termux terminal playback, portable HTML karaoke, PHP karaoke servers, browser-based playback, and modern Android Player/Remote applications.
 
-- Functionality before decoration
-- Device testing before feature expansion
-- Proof-of-concept validation before architectural escalation
-- Protected stable rollback gates
-- Local-first operation
-- Dedicated remote control
-- Controlled file replacement
-- Preservation of existing working behavior
-- New features should solve observed usage problems
-- Each architectural layer should be validated before the next layer is introduced
+Earlier experiments appeared under names including `sempogi`, `noobdou`, `codex45`, `doggy`, `axlrose`, `spartacute`, `spartacus`, and `kentoterror`.
 
-The project intentionally remains experimental and evolves through gated, device-tested builds.
+Development principles:
 
----
-
-## Project History
-
-KaraokeHD is the latest stage of a long-running personal karaoke experiment.
-
-Earlier implementations and experiments included:
-
-- VB6 karaoke development beginning around 2004
-- PSP and TiMidity experiments
-- Java phone playback
-- Symbian implementations
-- Python terminal karaoke under Termux
-- Portable monolithic HTML karaoke
-- PHP server-based karaoke
-- Browser-based audio engines and lyric parsers
-- Modern Android Player and Remote applications
-
-Some earlier HTML and PHP experiments were published under aliases and project identities associated with:
-
-- `sempogi`
-- `noobdou`
-- `codex45`
-- `doggy`
-- `axlrose`
-- `spartacute`
-- `spartacus`
-- `kentoterror`
-
-These names belong to the same long-running body of experimental work.
+- Functionality and playback reliability before decoration.
+- Proof of concept before architectural escalation.
+- One scoped gate and device validation at a time.
+- Preserve working behavior and stable rollback points.
+- Local-first processing and controlled information sharing.
+- Controlled file replacement and protected user data.
+- Build features to solve observed problems, not merely to expand scope.
 
 ---
 
-## Media and Copyright Disclaimer
+# Software Disclaimer
 
-KaraokeHD is a software player, controller, editor, offline processing tool, and interoperability-testing project.
+KaraokeHD is provided **as is** for software development, interoperability testing, personal experimentation, MIDI/KAR research, offline audio-processing research, and legitimate karaoke use. No warranty is made for compatibility with every device, song, SF2/GUS patch set, AI model, audio route, or experimental feature.
 
-It does not grant users ownership of, or redistribution rights to, any third-party media opened, played, separated, transcribed, edited, uploaded, downloaded, replaced, recorded, or managed through the application.
+Before testing a new gate, back up the validated APK and source package, SQLite catalogs, songs, SF2 files, GUS configuration/patch assets where applicable, MP3/LRC files, AI stems, recordings, editing workspaces, settings, and background media.
 
-The project does not provide or distribute:
+Third-party libraries, models, patch assets, and Android components remain subject to their respective licenses and attribution requirements.
 
-- Third-party SoundFont or SF2 audio libraries
-- MIDI or KAR song collections
-- Copyrighted karaoke lyrics
-- Commercial karaoke tracks
-- Background music
-- Copyrighted photographs or videos
-- Third-party media packages
-
-Users are solely responsible for ensuring that their MP3, MIDI, KAR, SF2, LRC, MusicXML, image, video, and other media files are legally obtained and used according to applicable licenses, permissions, and local laws.
-
-Separating an MP3 into vocal and instrumental tracks does not change:
-
-- Ownership of the original recording
-- Copyright status
-- Licensing requirements
-- Public-performance restrictions
-- Redistribution restrictions
-- Attribution requirements
-
-Generating or editing Enhanced LRC does not grant rights to redistribute copyrighted lyrics.
-
-Editing, repairing, converting, downloading, uploading, or replacing a file through KaraokeHD does not change:
-
-- Ownership of the file
-- Copyright status of the file
-- Licensing requirements
-- Redistribution restrictions
-- Attribution requirements
-
-Project contributors are not responsible for media supplied, processed, uploaded, modified, shared, performed, recorded, or redistributed by individual users.
-
----
-
-## Software Disclaimer
-
-KaraokeHD is an experimental laboratory project provided for:
-
-- Software development
-- Interoperability testing
-- Personal experimentation
-- MIDI and KAR research
-- Offline audio-processing research
-- Legitimate personal karaoke use
-
-The software is provided **as is**, without warranties or guarantees regarding:
-
-- Compatibility with every Android device
-- Compatibility with every MP3, MIDI, KAR, LRC, MusicXML, or SF2 file
-- AI separation or transcription accuracy
-- Playback accuracy with every SoundFont
-- Microphone latency on every Android device
-- Singing-score accuracy
-- Availability of every experimental feature
-- Preservation of user-supplied files
-- Suitability for commercial or production use
-- Continued compatibility between experimental gates
-
-Users should preserve backups of:
-
-- Their current validated APK
-- Source packages
-- SQLite song catalogs
-- MIDI and KAR files
-- MP3 and LRC files
-- AI-generated stems
-- Recordings
-- Editing workspaces
-- Configuration files
-- Channel and mixer settings
-- Any media managed by the application
-
-New gates may contain experimental changes and should be tested before replacing a validated installation.
-
----
-
-## Third-Party Components
-
-KaraokeHD may use open-source libraries and Android platform components.
-
-Each third-party component remains subject to its own:
-
-- License
-- Attribution requirements
-- Usage conditions
-- Modification terms
-- Distribution terms
-
-Compatibility with a file format, library, engine, SoundFont, AI model, or external tool does not imply ownership, endorsement, sponsorship, or authorization to redistribute third-party content created for that format or tool.
-
----
-
-## Development Status
-
-KaraokeHD is actively developed and tested as a laboratory platform.
-
-Features may be:
-
-- Experimental
-- Device-specific
-- Revised between gates
-- Protected behind rollback versions
-- Promoted only after successful device validation
-
-Always preserve a currently validated gate before installing a newer experimental build.
+**Development status:** Active laboratory development. A feature is considered stable only after the relevant compilation and device tests pass.
